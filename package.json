@@ -19,8 +19,11 @@
     ]
   },
   "lint-staged": {
-    "*.{md,json}": [
+    "*.{js,jsx,ts,tsx,md,json,css,less,scss}": [
       "prettier --write --no-error-on-unmatched-pattern"
+    ],
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix"
     ]
   },
   "devDependencies": {
