@@ -5,12 +5,12 @@ export const colors = {
   // 品牌色
   primary: '#1677FF',
   primaryLight: '#BAE0FF',
-  
+
   // 语义色
   success: '#52C41A',
   warning: '#FAAD14',
   error: '#FF4D4F',
-  
+
   // 中性色
   neutral: {
     bg: '#F5F5F5',
