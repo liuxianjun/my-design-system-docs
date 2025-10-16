@@ -1,0 +1,20 @@
+import { defineConfig } from 'dumi'
+import path from 'path'
+
+export default defineConfig({
+  // 基础配置
+  themeConfig: {
+    name: 'my-docs',
+    nav: [{ title: '指南', link: '/guide/intro' }],
+    sidebar: {
+      '/guide/': [
+        { title: '介绍', link: '/guide/intro' },
+        { title: '色彩系统', link: '/guide/color' },
+      ],
+    },
+  },
+  // 路径别名
+  alias: {
+    '@': path.resolve(__dirname, 'src'), // 使用绝对路径
+  },
+})
