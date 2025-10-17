@@ -12,6 +12,10 @@ export default defineConfig({
       '/guide/': [
         { title: '介绍', link: '/guide/intro' },
         { title: '色彩系统', link: '/guide/color' }
+      ],
+      '/components/': [
+        { title: '组件总览', link: '/components/index' },
+        { title: 'Button 按钮', link: '/components/button' }
       ]
     }
   },

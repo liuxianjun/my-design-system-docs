@@ -117,3 +117,6 @@ dist
 
 # Dumi temporary files -- Dumi 的临时文件
 .dumi/tmp
+
+# 忽略文档文件的格式化
+docs/**/*.md

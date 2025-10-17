@@ -13,6 +13,6 @@
     "types": ["jest", "@testing-library/jest-dom"],
     "skipLibCheck": true
   },
-  "include": ["src/**/*", ".dumirc.ts"],
+  "include": ["src/**/*", "docs/**/*", ".dumirc.ts"],
   "exclude": ["node_modules"]
 }
