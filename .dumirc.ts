@@ -19,6 +19,7 @@ export default defineConfig({
   alias: {
     '@': path.resolve(__dirname, 'src') // 使用绝对路径
   },
+  // 确保支持 tailwindcss
   extraPostCSSPlugins: [
     tailwindcss(), // 使用新包
     autoprefixer()
