@@ -1,12 +1,15 @@
+// src/components/Button/index.tsx
 import React from 'react'
 import { colors, spacing, borderRadius } from '@/constants/tokens'
 
-interface ButtonProps {
+export interface ButtonProps {
   children: React.ReactNode
   type?: 'primary' | 'default' | 'danger'
   size?: 'small' | 'medium' | 'large'
   onClick?: () => void
-  testId?: string // 测试属性
+  disabled?: boolean
+  testId?: string
+  className?: string
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -14,17 +17,22 @@ const Button: React.FC<ButtonProps> = ({
   type = 'default',
   size = 'medium',
   onClick,
-  testId // 接收测试属性
+  disabled = false,
+  testId,
+  className = '',
+  ...restProps
 }) => {
-  const baseStyle = {
+  const baseStyle: React.CSSProperties = {
     padding: `${spacing.small} ${spacing.medium}`,
     borderRadius: borderRadius.medium,
     border: `1px solid ${colors.neutral.border}`,
-    cursor: 'pointer',
-    transition: 'all 0.3s'
+    cursor: disabled ? 'not-allowed' : 'pointer',
+    transition: 'all 0.3s',
+    opacity: disabled ? 0.6 : 1,
+    outline: 'none'
   }
 
-  const typeStyles = {
+  const typeStyles: Record<string, React.CSSProperties> = {
     primary: {
       backgroundColor: colors.primary,
       color: 'white',
@@ -41,13 +49,13 @@ const Button: React.FC<ButtonProps> = ({
     }
   }
 
-  const sizeStyles = {
+  const sizeStyles: Record<string, React.CSSProperties> = {
     small: {
-      padding: `${spacing.small} ${spacing.medium}`,
+      padding: `${spacing.small} ${spacing.small}`,
       fontSize: '12px'
     },
     medium: {
-      padding: `${spacing.medium} ${spacing.large}`,
+      padding: `${spacing.medium} ${spacing.medium}`,
       fontSize: '14px'
     },
     large: {
@@ -56,17 +64,22 @@ const Button: React.FC<ButtonProps> = ({
     }
   }
 
+  // 合并样式
+  const combinedStyle: React.CSSProperties = {
+    ...baseStyle,
+    ...typeStyles[type],
+    ...sizeStyles[size]
+  }
+
   return (
     <button
-      style={{
-        ...baseStyle,
-        ...typeStyles[type],
-        ...sizeStyles[size]
-      }}
-      onClick={onClick}
+      style={combinedStyle}
+      onClick={disabled ? undefined : onClick}
       type='button'
-      data-testid={testId || 'button'} // 添加测试标识
-    >
+      disabled={disabled}
+      data-testid={testId || 'ds-button'}
+      className={className}
+      {...restProps}>
       {children}
     </button>
   )

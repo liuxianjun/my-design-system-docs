@@ -1,19 +1,27 @@
+// jest.config.cjs
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
-    '^@components/(.*)$': '<rootDir>/src/components/$1'
+    '^@/components/(.*)$': '<rootDir>/src/components/$1'
   },
   transform: {
-    '^.+\\.tsx?$': 'ts-jest'
+    '^.+\\.tsx?$': ['ts-jest', {
+      tsconfig: 'tsconfig.json'
+    }]
   },
-  // 移除无效的 types 字段
   setupFilesAfterEnv: [
-    // 确保文件存在或移除这行
+    '<rootDir>/src/setupTests.ts'
   ],
   testPathIgnorePatterns: [
     '/node_modules/',
-    '/.dumi/'
+    '/.dumi/',
+    '/dist/'
+  ],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.d.ts',
+    '!src/**/index.ts'
   ]
 };
