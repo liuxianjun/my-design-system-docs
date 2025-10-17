@@ -1,3 +1,4 @@
+// commit校验注释类型
 module.exports = {
   extends: ['@commitlint/config-conventional'],
   rules: {

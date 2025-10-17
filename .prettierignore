@@ -1,3 +1,14 @@
 .dumi/tmp
 .dumi/tmp-production
 *.yaml
+# 构建输出
+dist/
+node_modules/
+
+# 配置文件
+*.config.js
+*.config.cjs
+
+# 其他
+*.lock
+*.log

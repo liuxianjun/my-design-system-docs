@@ -24,19 +24,19 @@
 ## 代码中的设计令牌
 
 ```tsx
+import React from 'react'
 import { colors } from '@/constants/tokens'
 
-function ColorShowcase() {
-  return (
-    <div
-      style={{
-        backgroundColor: colors.neutral.bg,
-        padding: '16px',
-        border: `1px solid ${colors.neutral.border}`
-      }}
-    >
-      <p style={{ color: colors.primary }}>主色文本</p>
-    </div>
-  )
-}
+export default () => (
+  <div
+    style={{
+      backgroundColor: colors.neutral.bg,
+      padding: 24,
+      border: `1px solid ${colors.neutral.border}`,
+      borderRadius: 4
+    }}>
+    <p style={{ color: colors.primary }}>这是主色文本示例</p>
+    <p style={{ color: colors.error }}>这是错误状态示例</p>
+  </div>
+)
 ```

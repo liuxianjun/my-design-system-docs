@@ -1,5 +1,7 @@
 import { defineConfig } from 'dumi'
 import path from 'path'
+import tailwindcss from 'tailwindcss'
+import autoprefixer from 'autoprefixer'
 
 export default defineConfig({
   // 基础配置
@@ -9,12 +11,16 @@ export default defineConfig({
     sidebar: {
       '/guide/': [
         { title: '介绍', link: '/guide/intro' },
-        { title: '色彩系统', link: '/guide/color' },
-      ],
-    },
+        { title: '色彩系统', link: '/guide/color' }
+      ]
+    }
   },
   // 路径别名
   alias: {
-    '@': path.resolve(__dirname, 'src'), // 使用绝对路径
+    '@': path.resolve(__dirname, 'src') // 使用绝对路径
   },
+  extraPostCSSPlugins: [
+    tailwindcss(), // 使用新包
+    autoprefixer()
+  ]
 })

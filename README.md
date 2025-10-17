@@ -1,23 +1,89 @@
-# my-design-system-docs
+# 设计系统文档站点
 
-A static site base on [dumi](https://d.umijs.org).
+基于 [dumi](https://d.umijs.org) 构建的静态文档网站，用于展示设计系统的使用规范和组件文档。
 
-## Development
+## ✨ 特性
+
+- 📚 自动生成组件 API 文档
+- 🎨 内置主题系统（支持暗黑模式）
+- ⚡️ 基于 TypeScript 的类型安全
+- 📱 响应式布局（适配移动端）
+
+## 🚀 开发指南
+
+### 环境准备
+
+1. Node.js 18+
+2. pnpm 8+
+3. Git
+
+### 常用命令
 
 ```bash
-# install dependencies
-$ pnpm install
+# 安装依赖
+pnpm install
 
-# start dev server
-$ pnpm start
+# 启动开发服务器
+pnpm dev
 
-# build docs
-$ pnpm run build
+# 构建生产版本
+pnpm build
 
-# Locally preview the production build
-$ pnpm run preview
+# 预览生产构建
+pnpm preview
+
+# 运行测试
+pnpm test
+
+# 代码格式检查
+pnpm lint
 ```
 
-## LICENSE
+## 📦 项目结构
 
-MIT
+```
+.
+├── docs/            # 文档目录
+├── src/             # 组件源码
+│   ├── components/  # 公共组件
+│   └── styles/      # 样式文件
+├── .dumirc.ts       # dumi 配置
+├── tsconfig.json    # TypeScript 配置
+└── package.json     # 项目依赖
+```
+
+## 🔧 技术栈
+
+- 框架: [dumi 2](https://d.umijs.org)
+- 语言: TypeScript 5+
+- 样式: Tailwind CSS + PostCSS
+- 测试: Jest + Testing Library
+- 代码规范: ESLint + Prettier
+
+## 🤝 贡献指南
+
+1. Fork 本项目
+2. 创建特性分支 (`git checkout -b feat/xxx`)
+3. 提交代码 (`git commit -m 'feat: 添加新功能'`)
+4. 推送分支 (`git push origin feat/xxx`)
+5. 提交 Pull Request
+
+## 📄 许可证
+
+MIT © 2023-PRESENT Jun
+
+```
+
+主要改进点：
+1. 添加了项目特性说明
+2. 完善了开发环境要求
+3. 补充了项目目录结构
+4. 增加了技术栈说明
+5. 规范了贡献指南
+6. 优化了整体可读性
+
+需要调整任何部分或补充更多内容吗？例如可以添加：
+- 项目截图
+- 在线演示链接
+- 组件开发规范等
+```

@@ -114,3 +114,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Dumi temporary files -- Dumi 的临时文件
+.dumi/tmp

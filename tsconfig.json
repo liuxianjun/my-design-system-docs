@@ -1,12 +1,15 @@
 {
   "compilerOptions": {
     "strict": true,
-    "skipLibCheck": true,
     "esModuleInterop": true,
+    "jsx": "react-jsx",
     "baseUrl": "./",
     "paths": {
-      "@/*": ["./src/*"] // 添加相对路径标识
-    }
+      "@/*": ["src/*"],
+      "@/components/*": ["src/components/*"] // 显式添加组件路径
+    },
+    "types": ["jest"], // 仅保留jest类型
+    "skipLibCheck": true
   },
-  "include": [".dumirc.ts"]
+  "include": ["src/**/*", ".dumirc.ts"]
 }
