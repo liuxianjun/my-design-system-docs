@@ -43,7 +43,20 @@ pnpm lint
 
 ```
 .
-├── docs/            # 文档目录
+├── docs/
+├── index.md                   # 首页
+├── guide/                     # 指南目录
+│   ├── index.md               # 指南首页
+│   ├── intro.md               # 介绍页面
+│   └── color.md               # 色彩系统页面
+└── components/                # 组件目录
+    ├── index.md               # 组件首页
+    ├── button.md              # Button 组件文档
+    └── demos/                 # 组件演示代码
+        ├── basic.tsx          # 基本用法演示
+        ├── type.tsx           # 类型演示
+        ├── size.tsx           # 尺寸演示
+        └── disabled.tsx       # 禁用状态演示
 ├── src/             # 组件源码
 │   ├── components/  # 公共组件
 │   └── styles/      # 样式文件

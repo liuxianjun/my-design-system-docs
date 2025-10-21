@@ -7,7 +7,10 @@ export default defineConfig({
   // 基础配置
   themeConfig: {
     name: 'my-docs',
-    nav: [{ title: '指南', link: '/guide/intro' }],
+    nav: [
+      { title: '指南', link: '/guide/intro' },
+      { title: '组件总览', link: '/components' }
+    ],
     sidebar: {
       '/guide/': [
         { title: '介绍', link: '/guide/intro' },

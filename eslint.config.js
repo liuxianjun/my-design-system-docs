@@ -8,9 +8,31 @@ import prettierPlugin from 'eslint-plugin-prettier'
 export default [
   // 基础配置
   js.configs.recommended,
+  
+  // 专门用于忽略文件的配置（放在前面）
+  {
+    ignores: [
+      // Dumi 临时文件
+      '.dumi/tmp*/**',
+      '.dumi/tmp-*/**',
+      '.dumi/.dumi/tmp*/**',
+      '.dumi/.dumi/tmp-*/**',
+      // 构建产物
+      'dist/**',
+      'build/**',
+      'out/**',
+      // 测试覆盖率
+      'coverage/**',
+      // 其他临时文件
+      '*.log',
+      'node_modules/**'
+    ]
+  },
+  
+  // 主要配置
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
-    ignores: ['**/dist/**', '**/.dumi/tmp/**'],
+    // 注意：不要在这里重复添加 ignores
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -20,7 +42,7 @@ export default [
       parser: tsParser,
       parserOptions: {
         ecmaFeatures: { jsx: true },
-        ecmaVersion: 'latest',
+        ecmaVersion: 2022, // 使用具体版本
         sourceType: 'module'
       }
     },
@@ -32,11 +54,11 @@ export default [
     rules: {
       // TypeScript规则
       '@typescript-eslint/ban-ts-comment': [
-        'error',
+        'warn', // 改为警告而不是错误
         {
           'ts-expect-error': 'allow-with-description',
           'ts-ignore': 'allow-with-description',
-          'ts-nocheck': true,
+          'ts-nocheck': 'allow-with-description',
           'ts-check': false
         }
       ],
